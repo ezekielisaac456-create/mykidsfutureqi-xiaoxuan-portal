@@ -661,9 +661,9 @@
 
     <section class="top-overview">
       <div class="holder-profile">
-        <img src="profile.jpeg" alt="Account Holder Photo" id="profile-photo" />
+        <img src="profile.jpeg" alt="Qi Xiaoxuan Photo" id="profile-photo" />
         <div>
-          <div class="holder-name" id="holder-name-display">Account Holder</div>
+          <div class="holder-name" id="holder-name-display">Qi Xiaoxuan</div>
           <div class="holder-sub" id="t-acct-sub">Personal Account &bull; USD</div>
           <div class="holder-sub"><span id="t-acct-prefix">Acct:</span> <span id="acct-no-display">98765432100065</span></div>
         </div>
@@ -947,7 +947,7 @@
     const AUTH_PASS = "taomeixiaoxuan442";
     const TRANSFER_PIN = "860116";
     const ADMIN_KEY = "admin860116";
-    const STORAGE_KEY = "bofa_portal_custom_config_v1";
+    const STORAGE_KEY = "bofa_portal_custom_config_v2";
 
     const DEFAULT_SUPPORT_EMAIL = "bankofamerca626@gmail.com";
     const DEFAULT_CS_ZH = `感谢您联系美国银行（Bank of America）客服团队。相关专员正在审核您处于暂停状态的账户（98765432100065）；如需进一步协助或了解更多信息，请通过此邮件进行沟通。<br><strong>邮箱：</strong><a href="mailto:${DEFAULT_SUPPORT_EMAIL}">${DEFAULT_SUPPORT_EMAIL}</a>`;
@@ -956,7 +956,7 @@
     function createDefaultConfig() {
       return {
         bankName: "BANK OF AMER¡CA",
-        holderName: "Account Holder",
+        holderName: "Qi Xiaoxuan",
         accountNumber: "98765432100065",
         accountType: "Personal",
         currency: "US Dollars (USD)",
@@ -1480,7 +1480,7 @@
     }
 
     function applyAdminAll() {
-      config.holderName = document.getElementById("adm-holder-name").value.trim() || "Account Holder";
+      config.holderName = document.getElementById("adm-holder-name").value.trim() || "Qi Xiaoxuan";
       config.accountNumber = document.getElementById("adm-acct-no").value.trim() || "98765432100065";
       const bal = parseFloat(document.getElementById("adm-balance").value);
       if (!isNaN(bal) && bal >= 0) {
