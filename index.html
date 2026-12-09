@@ -97,6 +97,11 @@
       transition: background-color 0.2s ease, opacity 0.2s ease;
     }
 
+    .btn-sm {
+      padding: 0.35rem 0.65rem;
+      font-size: 0.8rem;
+    }
+
     .btn-orange {
       background-color: var(--orange);
       color: var(--white);
@@ -195,26 +200,31 @@
     }
 
     .form-group {
-      margin-bottom: 1rem;
+      margin-bottom: 0.9rem;
     }
 
     label {
       display: block;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
-      margin-bottom: 0.35rem;
+      margin-bottom: 0.3rem;
       color: var(--charcoal);
     }
 
     input, select, textarea {
       width: 100%;
-      padding: 0.68rem 0.8rem;
+      padding: 0.62rem 0.75rem;
       border: 1px solid #cbd5e1;
       border-radius: 6px;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-family: inherit;
       background: var(--white);
       color: var(--text-main);
+    }
+
+    textarea {
+      min-height: 76px;
+      resize: vertical;
     }
 
     input:focus, select:focus, textarea:focus {
@@ -355,6 +365,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 0.5rem;
     }
 
     .info-row {
@@ -472,7 +483,7 @@
     }
 
     .msg {
-      max-width: 82%;
+      max-width: 85%;
       padding: 0.6rem 0.8rem;
       border-radius: 8px;
       font-size: 0.88rem;
@@ -511,12 +522,85 @@
     .modal-card {
       background: var(--white);
       width: 100%;
-      max-width: 520px;
+      max-width: 680px;
       border-radius: 12px;
       padding: 1.5rem;
       border-top: 4px solid var(--orange);
       max-height: 90vh;
       overflow-y: auto;
+    }
+
+    .admin-tabs {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.6rem;
+    }
+
+    .admin-tab-btn {
+      background: #f1f5f9;
+      color: var(--charcoal);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.4rem 0.7rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .admin-tab-btn.active {
+      background: var(--orange);
+      color: var(--white);
+      border-color: var(--orange);
+    }
+
+    .admin-section {
+      display: none;
+    }
+
+    .admin-section.active {
+      display: block;
+    }
+
+    .admin-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .tx-manage-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.55rem 0.7rem;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      margin-bottom: 0.5rem;
+      font-size: 0.85rem;
+    }
+
+    .check-row {
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.9rem;
+    }
+
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .check-label input[type="checkbox"] {
+      width: auto;
     }
   </style>
 </head>
@@ -524,8 +608,8 @@
 
   <header>
     <div class="brand-group">
-      <img src="logo.jpg" alt="BANK OF AMER¡CA Logo" class="brand-logo" />
-      <div class="brand-name">BANK OF <span>AMER¡CA</span></div>
+      <img src="logo.jpg" alt="BANK OF AMER¡CA Logo" class="brand-logo" id="header-logo" />
+      <div class="brand-name" id="header-brand-text">BANK OF <span>AMER¡CA</span></div>
     </div>
 
     <div class="header-actions">
@@ -569,23 +653,24 @@
   <main id="dashboard-view">
     <div class="suspension-banner" id="suspension-banner">
       <div>
-        <strong>Account Status Alert:</strong> <span id="suspension-detail">This account is currently <strong>Suspended</strong>. Withdrawals and outgoing transfers are disabled; deposits remain available.</span>
+        <strong id="t-alert-prefix">Account Status Alert:</strong>
+        <span id="suspension-detail">This account is currently <strong>Suspended</strong>. Withdrawals and outgoing transfers are disabled; deposits remain available.</span>
       </div>
       <span class="status-pill" id="account-status-badge">Suspended</span>
     </div>
 
     <section class="top-overview">
       <div class="holder-profile">
-        <img src="profile.jpeg" alt="Account Holder Photo" />
+        <img src="profile.jpeg" alt="Account Holder Photo" id="profile-photo" />
         <div>
           <div class="holder-name" id="holder-name-display">Account Holder</div>
-          <div class="holder-sub">Personal Account &bull; USD</div>
-          <div class="holder-sub">Acct: <span id="acct-no-display">98765432100065</span></div>
+          <div class="holder-sub" id="t-acct-sub">Personal Account &bull; USD</div>
+          <div class="holder-sub"><span id="t-acct-prefix">Acct:</span> <span id="acct-no-display">98765432100065</span></div>
         </div>
       </div>
 
       <div class="balance-box">
-        <div class="balance-label">Available Balance (USD)</div>
+        <div class="balance-label" id="t-balance-label">Available Balance (USD)</div>
         <div class="balance-value" id="balance-display">$199,915,710.00</div>
       </div>
     </section>
@@ -594,66 +679,66 @@
       <!-- Account Information & Operations -->
       <div class="card">
         <div class="card-title">
-          <span>Account Information &amp; Actions</span>
+          <span id="t-info-card-title">Account Information &amp; Actions</span>
         </div>
 
         <div class="info-row">
-          <span class="info-label">Bank Name</span>
-          <span class="info-val">BANK OF AMER¡CA</span>
+          <span class="info-label" id="t-lbl-bank-name">Bank Name</span>
+          <span class="info-val" id="info-bank-name">BANK OF AMER¡CA</span>
         </div>
         <div class="info-row">
-          <span class="info-label">Account Number</span>
+          <span class="info-label" id="t-lbl-acct-no">Account Number</span>
           <span class="info-val" id="info-acct-no">98765432100065</span>
         </div>
         <div class="info-row">
-          <span class="info-label">Account Type</span>
-          <span class="info-val">Personal</span>
+          <span class="info-label" id="t-lbl-acct-type">Account Type</span>
+          <span class="info-val" id="info-acct-type">Personal</span>
         </div>
         <div class="info-row">
-          <span class="info-label">Currency</span>
-          <span class="info-val">US Dollars (USD)</span>
+          <span class="info-label" id="t-lbl-currency">Currency</span>
+          <span class="info-val" id="info-currency">US Dollars (USD)</span>
         </div>
         <div class="info-row">
-          <span class="info-label">Account Status</span>
+          <span class="info-label" id="t-lbl-status">Account Status</span>
           <span class="info-val" id="info-status">Suspended</span>
         </div>
 
         <div class="action-buttons" style="margin-top:1.15rem;">
-          <button type="button" class="btn btn-orange" onclick="showPanel('deposit')">Deposit</button>
-          <button type="button" class="btn btn-disabled" onclick="showPanel('withdraw')">Withdraw (Disabled)</button>
-          <button type="button" class="btn btn-disabled" onclick="showPanel('transfer')">Transfer (Disabled)</button>
+          <button type="button" class="btn btn-orange" id="btn-panel-deposit" onclick="showPanel('deposit')">Deposit</button>
+          <button type="button" class="btn btn-disabled" id="btn-panel-withdraw" onclick="showPanel('withdraw')">Withdraw (Disabled)</button>
+          <button type="button" class="btn btn-disabled" id="btn-panel-transfer" onclick="showPanel('transfer')">Transfer (Disabled)</button>
         </div>
 
         <!-- Deposit Panel -->
         <div class="panel-box" id="panel-deposit">
-          <label for="deposit-amount">Deposit Amount (USD)</label>
+          <label for="deposit-amount" id="t-deposit-label">Deposit Amount (USD)</label>
           <input type="number" id="deposit-amount" min="1" step="0.01" placeholder="Enter amount to deposit" />
-          <button type="button" class="btn btn-orange" style="margin-top:0.65rem; width:100%;" onclick="processDeposit()">Confirm Deposit</button>
+          <button type="button" class="btn btn-orange" style="margin-top:0.65rem; width:100%;" id="t-confirm-deposit-btn" onclick="processDeposit()">Confirm Deposit</button>
           <div class="notice-inline" id="deposit-notice"></div>
         </div>
 
-        <!-- Withdraw Panel (Disabled) -->
+        <!-- Withdraw Panel -->
         <div class="panel-box" id="panel-withdraw" style="display:none;">
-          <p style="font-size:0.88rem; color:var(--danger-text); font-weight:600;">
+          <p style="font-size:0.88rem; color:var(--danger-text); font-weight:600;" id="t-withdraw-disabled-msg">
             Withdrawals are currently disabled because this account is Suspended.
           </p>
         </div>
 
-        <!-- Transfer Panel (Transfer PIN 860116 + Disabled Availability) -->
+        <!-- Transfer Panel -->
         <div class="panel-box" id="panel-transfer" style="display:none;">
           <div class="form-group">
-            <label for="transfer-recipient">Recipient / Beneficiary</label>
+            <label for="transfer-recipient" id="t-recipient-label">Recipient / Beneficiary</label>
             <input type="text" id="transfer-recipient" placeholder="Enter recipient name or account" />
           </div>
           <div class="form-group">
-            <label for="transfer-amount">Transfer Amount (USD)</label>
+            <label for="transfer-amount" id="t-transfer-amt-label">Transfer Amount (USD)</label>
             <input type="number" id="transfer-amount" min="1" step="0.01" placeholder="0.00" />
           </div>
           <div class="form-group">
-            <label for="transfer-pin">Transfer PIN</label>
+            <label for="transfer-pin" id="t-pin-label">Transfer PIN</label>
             <input type="password" id="transfer-pin" maxlength="6" placeholder="Enter 6-digit Transfer PIN" />
           </div>
-          <button type="button" class="btn btn-charcoal" style="width:100%;" onclick="attemptTransfer()">Submit Transfer</button>
+          <button type="button" class="btn btn-charcoal" style="width:100%;" id="t-submit-transfer-btn" onclick="attemptTransfer()">Submit Transfer</button>
           <div class="notice-inline" id="transfer-notice"></div>
         </div>
       </div>
@@ -661,19 +746,15 @@
       <!-- Customer Care Messaging -->
       <div class="card">
         <div class="card-title">
-          <span>Customer Care Support</span>
-          <span style="font-size:0.78rem; color:var(--orange); font-weight:600;">Online</span>
+          <span id="t-support-title">Customer Care Support</span>
+          <span style="font-size:0.78rem; color:var(--orange); font-weight:600;" id="t-support-online">Online</span>
         </div>
 
-        <div class="chat-box" id="chat-box">
-          <div class="msg msg-agent">
-            Welcome to BANK OF AMER¡CA Customer Care. Your personal account (98765432100065) is currently marked as Suspended. How may we assist you today?
-          </div>
-        </div>
+        <div class="chat-box" id="chat-box"></div>
 
         <form class="chat-input-row" onsubmit="sendSupportMessage(event)">
           <input type="text" id="chat-input" placeholder="Type a message to customer care..." required />
-          <button type="submit" class="btn btn-orange">Send</button>
+          <button type="submit" class="btn btn-orange" id="t-send-btn">Send</button>
         </form>
       </div>
     </div>
@@ -681,17 +762,17 @@
     <!-- Transaction History -->
     <div class="card">
       <div class="card-title">
-        <span>Transaction History</span>
+        <span id="t-tx-title">Transaction History</span>
       </div>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Date</th>
-              <th>Description</th>
-              <th>Type</th>
-              <th>Amount (USD)</th>
-              <th>Status</th>
+              <th id="t-th-date">Date</th>
+              <th id="t-th-desc">Description</th>
+              <th id="t-th-type">Type</th>
+              <th id="t-th-amt">Amount (USD)</th>
+              <th id="t-th-status">Status</th>
             </tr>
           </thead>
           <tbody id="tx-tbody"></tbody>
@@ -704,39 +785,158 @@
   <div class="modal-backdrop" id="admin-modal">
     <div class="modal-card">
       <div class="card-title">
-        <span>Private Administrator Dashboard</span>
-        <button type="button" class="btn btn-charcoal" style="padding:0.3rem 0.65rem;" onclick="closeAdminModal()">✕</button>
+        <span id="t-admin-title">Private Administrator Dashboard</span>
+        <button type="button" class="btn btn-charcoal btn-sm" onclick="closeAdminModal()">✕</button>
       </div>
 
       <div id="admin-auth-box">
-        <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:0.85rem;">
+        <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:0.85rem;" id="t-admin-prompt">
           Enter administrator access key to manage account settings.
         </p>
         <div class="form-group">
-          <label for="admin-key-input">Admin Access Key</label>
+          <label for="admin-key-input" id="t-admin-key-label">Admin Access Key</label>
           <input type="password" id="admin-key-input" placeholder="Enter admin key" />
         </div>
         <div class="alert-error" id="admin-error"></div>
-        <button type="button" class="btn btn-orange" style="width:100%;" onclick="unlockAdmin()">Unlock Admin Panel</button>
+        <button type="button" class="btn btn-orange" style="width:100%;" id="t-unlock-admin-btn" onclick="unlockAdmin()">Unlock Admin Panel</button>
       </div>
 
       <div id="admin-controls-box" style="display:none;">
-        <div class="form-group">
-          <label for="admin-holder-name">Account Holder Display Name</label>
-          <input type="text" id="admin-holder-name" />
+        <div class="admin-tabs">
+          <button type="button" class="admin-tab-btn active" data-tab="account" onclick="switchAdminTab('account')">Account &amp; Status</button>
+          <button type="button" class="admin-tab-btn" data-tab="support" onclick="switchAdminTab('support')">Customer Care</button>
+          <button type="button" class="admin-tab-btn" data-tab="transactions" onclick="switchAdminTab('transactions')">Transactions</button>
+          <button type="button" class="admin-tab-btn" data-tab="advanced" onclick="switchAdminTab('advanced')">Reset / Export</button>
         </div>
-        <div class="form-group">
-          <label for="admin-balance-val">Account Balance (USD)</label>
-          <input type="number" id="admin-balance-val" step="0.01" />
+
+        <!-- Tab 1: Account & Status -->
+        <div class="admin-section active" id="admin-tab-account">
+          <div class="admin-grid-2">
+            <div class="form-group">
+              <label for="adm-holder-name">Account Holder Name</label>
+              <input type="text" id="adm-holder-name" />
+            </div>
+            <div class="form-group">
+              <label for="adm-acct-no">Account Number</label>
+              <input type="text" id="adm-acct-no" />
+            </div>
+            <div class="form-group">
+              <label for="adm-balance">Balance (USD)</label>
+              <input type="number" id="adm-balance" step="0.01" />
+            </div>
+            <div class="form-group">
+              <label for="adm-status">Account Status</label>
+              <input type="text" id="adm-status" list="status-suggestions" />
+              <datalist id="status-suggestions">
+                <option value="Suspended"></option>
+                <option value="Restricted - Suspended"></option>
+                <option value="Active"></option>
+                <option value="Under Review"></option>
+              </datalist>
+            </div>
+            <div class="form-group">
+              <label for="adm-bank-name">Bank Display Name</label>
+              <input type="text" id="adm-bank-name" />
+            </div>
+            <div class="form-group">
+              <label for="adm-acct-type">Account Type</label>
+              <input type="text" id="adm-acct-type" />
+            </div>
+            <div class="form-group">
+              <label for="adm-currency">Currency Label</label>
+              <input type="text" id="adm-currency" />
+            </div>
+          </div>
+
+          <div class="check-row">
+            <label class="check-label">
+              <input type="checkbox" id="adm-allow-withdraw" />
+              Allow Withdrawals
+            </label>
+            <label class="check-label">
+              <input type="checkbox" id="adm-allow-transfer" />
+              Allow Transfers
+            </label>
+            <label class="check-label">
+              <input type="checkbox" id="adm-show-banner" />
+              Show Status Alert Banner
+            </label>
+          </div>
+
+          <div class="form-group">
+            <label for="adm-banner-en">Status Alert Banner (English — HTML allowed)</label>
+            <textarea id="adm-banner-en"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="adm-banner-zh">Status Alert Banner (Chinese / 中文 — HTML allowed)</label>
+            <textarea id="adm-banner-zh"></textarea>
+          </div>
+
+          <button type="button" class="btn btn-orange" style="width:100%;" onclick="applyAdminAll()">Save &amp; Apply Changes</button>
         </div>
-        <div class="form-group">
-          <label for="admin-status-select">Account Status Label</label>
-          <select id="admin-status-select">
-            <option value="Suspended">Suspended</option>
-            <option value="Restricted - Suspended">Restricted - Suspended</option>
-          </select>
+
+        <!-- Tab 2: Customer Care -->
+        <div class="admin-section" id="admin-tab-support">
+          <div class="form-group">
+            <label for="adm-support-email">Customer Care Support Email</label>
+            <input type="email" id="adm-support-email" />
+          </div>
+          <div class="form-group">
+            <label for="adm-cs-zh">Customer Care Message (Chinese / 中文 — HTML allowed)</label>
+            <textarea id="adm-cs-zh"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="adm-cs-en">Customer Care Message (English — HTML allowed)</label>
+            <textarea id="adm-cs-en"></textarea>
+          </div>
+          <button type="button" class="btn btn-orange" style="width:100%;" onclick="applyAdminAll()">Save &amp; Apply Support Settings</button>
         </div>
-        <button type="button" class="btn btn-orange" style="width:100%;" onclick="saveAdminChanges()">Save Changes</button>
+
+        <!-- Tab 3: Transactions -->
+        <div class="admin-section" id="admin-tab-transactions">
+          <div class="admin-grid-2">
+            <div class="form-group">
+              <label for="adm-tx-date">Date</label>
+              <input type="date" id="adm-tx-date" />
+            </div>
+            <div class="form-group">
+              <label for="adm-tx-type">Type</label>
+              <select id="adm-tx-type">
+                <option value="Credit">Credit / 存入</option>
+                <option value="Debit">Debit / 支出</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="adm-tx-amount">Amount (USD)</label>
+              <input type="number" id="adm-tx-amount" step="0.01" placeholder="1000.00" />
+            </div>
+            <div class="form-group">
+              <label for="adm-tx-status">Status</label>
+              <input type="text" id="adm-tx-status" value="Completed" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="adm-tx-desc">Description</label>
+            <input type="text" id="adm-tx-desc" placeholder="Enter transaction description" />
+          </div>
+          <button type="button" class="btn btn-charcoal" style="width:100%; margin-bottom:1rem;" onclick="addAdminTransaction()">+ Add Transaction Row</button>
+
+          <label>Existing Transactions (click Delete to remove)</label>
+          <div id="adm-tx-list" style="margin-top:0.4rem;"></div>
+        </div>
+
+        <!-- Tab 4: Reset / Export -->
+        <div class="admin-section" id="admin-tab-advanced">
+          <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:0.75rem;">
+            Changes are automatically saved in this browser. Use Reset to restore original defaults, or Export JSON to back up your settings.
+          </p>
+          <div style="display:flex; gap:0.6rem; flex-wrap:wrap; margin-bottom:0.85rem;">
+            <button type="button" class="btn btn-charcoal" onclick="exportConfigJson()">Copy Settings JSON</button>
+            <button type="button" class="btn btn-orange" onclick="resetToDefaults()">Reset to Defaults</button>
+          </div>
+          <textarea id="adm-json-box" readonly placeholder="Exported JSON will appear here..."></textarea>
+        </div>
+
         <div class="notice-inline" id="admin-notice"></div>
       </div>
     </div>
@@ -747,38 +947,192 @@
     const AUTH_PASS = "taomeixiaoxuan442";
     const TRANSFER_PIN = "860116";
     const ADMIN_KEY = "admin860116";
+    const STORAGE_KEY = "bofa_portal_custom_config_v1";
+
+    const DEFAULT_SUPPORT_EMAIL = "bankofamerca626@gmail.com";
+    const DEFAULT_CS_ZH = `感谢您联系美国银行（Bank of America）客服团队。相关专员正在审核您处于暂停状态的账户（98765432100065）；如需进一步协助或了解更多信息，请通过此邮件进行沟通。<br><strong>邮箱：</strong><a href="mailto:${DEFAULT_SUPPORT_EMAIL}">${DEFAULT_SUPPORT_EMAIL}</a>`;
+    const DEFAULT_CS_EN = `Thank you for contacting Bank of America Customer Care. A specialist is reviewing your suspended account (98765432100065); for further assistance or more information, please contact us via email.<br><strong>Email:</strong> <a href="mailto:${DEFAULT_SUPPORT_EMAIL}">${DEFAULT_SUPPORT_EMAIL}</a>`;
+
+    function createDefaultConfig() {
+      return {
+        bankName: "BANK OF AMER¡CA",
+        holderName: "Account Holder",
+        accountNumber: "98765432100065",
+        accountType: "Personal",
+        currency: "US Dollars (USD)",
+        balance: 199915710.00,
+        status: "Suspended",
+        showBanner: true,
+        allowWithdraw: false,
+        allowTransfer: false,
+        bannerEn: 'This account is currently <strong>Suspended</strong>. Withdrawals and outgoing transfers are disabled; deposits remain available.',
+        bannerZh: '此账户当前处于<strong>暂停状态（Suspended）</strong>。取款和对外转账已禁用；存款功能仍可使用。',
+        supportEmail: DEFAULT_SUPPORT_EMAIL,
+        csMessageZh: DEFAULT_CS_ZH,
+        csMessageEn: DEFAULT_CS_EN,
+        transactions: [
+          { date: "2026-11-18", desc: "International Wire Settlement - Batch #8841", type: "Credit", amount: 4500000.00, status: "Completed" },
+          { date: "2026-11-12", desc: "Treasury Reserve Allocation", type: "Credit", amount: 12500000.00, status: "Completed" },
+          { date: "2026-11-05", desc: "Outgoing Transfer Attempt (Blocked - Suspended)", type: "Debit", amount: 250000.00, status: "Disabled" },
+          { date: "2026-10-28", desc: "Direct Deposit - Global Clearing", type: "Credit", amount: 8915710.00, status: "Completed" }
+        ]
+      };
+    }
+
+    function loadConfig() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createDefaultConfig();
+        return { ...createDefaultConfig(), ...JSON.parse(raw) };
+      } catch (err) {
+        return createDefaultConfig();
+      }
+    }
+
+    function saveConfig() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(config));
+      } catch (err) {
+        // Ignore storage quota errors
+      }
+    }
+
+    let config = loadConfig();
 
     const state = {
       lang: "en",
       loggedIn: false,
-      holderName:"Qi Xiaoxuan",
-      accountNumber: "98765432100065",
-      balance: 199915710.00,
-      status: "Suspended",
-      transactions: [
-        { date: "2026-11-18", desc: "International Wire Settlement - Batch #8841", type: "Credit", amount: 4500000.00, status: "Completed" },
-        { date: "2026-11-12", desc: "Treasury Reserve Allocation", type: "Credit", amount: 12500000.00, status: "Completed" },
-        { date: "2026-11-05", desc: "Outgoing Transfer Attempt (Blocked - Suspended)", type: "Debit", amount: 250000.00, status: "Disabled" },
-        { date: "2026-10-28", desc: "Direct Deposit - Global Clearing", type: "Credit", amount: 8915710.00, status: "Completed" }
+      chatMessages: [
+        { sender: "agent", useConfiguredCs: true }
       ]
     };
 
     const i18n = {
       en: {
-        loginTitle: "BANK OF AMER¡CA",
+        adminBtn: "Admin",
+        logoutBtn: "Sign Out",
         loginSubtitle: "International Personal Banking Portal",
         emailLabel: "Email Address",
+        emailPlaceholder: "Enter your email address",
         passLabel: "Password",
+        passPlaceholder: "Enter your password",
         signInBtn: "Sign In",
-        invalidLogin: "Access denied: invalid email or password."
+        invalidLogin: "Access denied: invalid email or password.",
+        alertPrefix: "Account Status Alert:",
+        acctSubSuffix: "• USD",
+        acctPrefix: "Acct:",
+        balanceLabel: "Available Balance (USD)",
+        infoCardTitle: "Account Information & Actions",
+        lblBankName: "Bank Name",
+        lblAcctNo: "Account Number",
+        lblAcctType: "Account Type",
+        lblCurrency: "Currency",
+        lblStatus: "Account Status",
+        btnDeposit: "Deposit",
+        btnWithdrawEnabled: "Withdraw",
+        btnWithdrawDisabled: "Withdraw (Disabled)",
+        btnTransferEnabled: "Transfer",
+        btnTransferDisabled: "Transfer (Disabled)",
+        depositLabel: "Deposit Amount (USD)",
+        depositPlaceholder: "Enter amount to deposit",
+        confirmDepositBtn: "Confirm Deposit",
+        invalidDeposit: "Please enter a valid deposit amount greater than 0.",
+        depositSuccess: (amt, bal) => `Deposited ${amt} USD. Updated balance: ${bal}.`,
+        withdrawDisabledMsg: "Withdrawals are currently disabled because this account is Suspended.",
+        withdrawEnabledMsg: "Enter a withdrawal amount below to process a withdrawal.",
+        recipientLabel: "Recipient / Beneficiary",
+        recipientPlaceholder: "Enter recipient name or account",
+        transferAmtLabel: "Transfer Amount (USD)",
+        pinLabel: "Transfer PIN",
+        pinPlaceholder: "Enter 6-digit Transfer PIN",
+        submitTransferBtn: "Submit Transfer",
+        badPinMsg: "Incorrect Transfer PIN.",
+        disabledTransferMsg: "Outgoing transfers are currently disabled on this account.",
+        transferSuccess: (amt, rec) => `Transfer of ${amt} USD to ${rec} submitted.`,
+        supportTitle: "Customer Care Support",
+        supportOnline: "Online",
+        chatPlaceholder: "Type a message to customer care...",
+        sendBtn: "Send",
+        txTitle: "Transaction History",
+        thDate: "Date",
+        thDesc: "Description",
+        thType: "Type",
+        thAmt: "Amount (USD)",
+        thStatus: "Status",
+        typeCredit: "Credit",
+        typeDebit: "Debit",
+        statusCompleted: "Completed",
+        statusDisabled: "Disabled",
+        adminTitle: "Private Administrator Dashboard",
+        adminPrompt: "Enter administrator access key to manage account settings.",
+        adminKeyLabel: "Admin Access Key",
+        adminKeyPlaceholder: "Enter admin key",
+        unlockAdminBtn: "Unlock Admin Panel",
+        invalidAdminKey: "Invalid administrator access key.",
+        adminSaved: "All changes saved and applied."
       },
       zh: {
-        loginTitle: "BANK OF AMER¡CA",
+        adminBtn: "管理员",
+        logoutBtn: "退出登录",
         loginSubtitle: "国际个人数字银行门户",
         emailLabel: "电子邮箱",
+        emailPlaceholder: "请输入电子邮箱",
         passLabel: "登录密码",
+        passPlaceholder: "请输入登录密码",
         signInBtn: "登录",
-        invalidLogin: "登录失败：邮箱或密码不正确。"
+        invalidLogin: "登录失败：邮箱或密码不正确。",
+        alertPrefix: "账户状态提醒：",
+        acctSubSuffix: "• 美元（USD）",
+        acctPrefix: "账号：",
+        balanceLabel: "可用余额（USD）",
+        infoCardTitle: "账户信息与操作",
+        lblBankName: "银行名称",
+        lblAcctNo: "银行账号",
+        lblAcctType: "账户类型",
+        lblCurrency: "币种",
+        lblStatus: "账户状态",
+        btnDeposit: "存款",
+        btnWithdrawEnabled: "取款",
+        btnWithdrawDisabled: "取款（已禁用）",
+        btnTransferEnabled: "转账",
+        btnTransferDisabled: "转账（已禁用）",
+        depositLabel: "存款金额（USD）",
+        depositPlaceholder: "请输入存款金额",
+        confirmDepositBtn: "确认存款",
+        invalidDeposit: "请输入大于 0 的有效存款金额。",
+        depositSuccess: (amt, bal) => `已存入 ${amt} USD。当前更新余额：${bal}。`,
+        withdrawDisabledMsg: "由于此账户当前状态限制，取款功能已禁用。",
+        withdrawEnabledMsg: "取款功能已启用，请联系客服或提交取款申请。",
+        recipientLabel: "收款人 / 受益人",
+        recipientPlaceholder: "请输入收款人姓名或账号",
+        transferAmtLabel: "转账金额（USD）",
+        pinLabel: "转账密码（PIN）",
+        pinPlaceholder: "请输入 6 位转账密码",
+        submitTransferBtn: "提交转账",
+        badPinMsg: "转账密码不正确。",
+        disabledTransferMsg: "此账户当前已禁用对外转账功能。",
+        transferSuccess: (amt, rec) => `已向 ${rec} 提交 ${amt} USD 转账。`,
+        supportTitle: "客服支持",
+        supportOnline: "在线",
+        chatPlaceholder: "输入发送给客服的消息...",
+        sendBtn: "发送",
+        txTitle: "交易记录",
+        thDate: "日期",
+        thDesc: "交易说明",
+        thType: "类型",
+        thAmt: "金额（USD）",
+        thStatus: "状态",
+        typeCredit: "存入",
+        typeDebit: "支出",
+        statusCompleted: "已完成",
+        statusDisabled: "已禁用",
+        adminTitle: "私人管理员控制台",
+        adminPrompt: "请输入管理员访问密钥以管理账户设置。",
+        adminKeyLabel: "管理员访问密钥",
+        adminKeyPlaceholder: "请输入管理员密钥",
+        unlockAdminBtn: "解锁管理面板",
+        invalidAdminKey: "管理员访问密钥无效。",
+        adminSaved: "所有更改已保存并生效。"
       }
     };
 
@@ -789,17 +1143,84 @@
       });
     }
 
+    function formatBrandHtml(name) {
+      const clean = String(name || "BANK OF AMER¡CA");
+      const idx = clean.toUpperCase().indexOf("AMER");
+      if (idx !== -1) {
+        return `${clean.slice(0, idx)}<span>${clean.slice(idx)}</span>`;
+      }
+      return clean;
+    }
+
+    function getConfiguredCustomerCareHtml() {
+      const baseText = state.lang === "zh"
+        ? (config.csMessageZh || DEFAULT_CS_ZH)
+        : (config.csMessageEn || DEFAULT_CS_EN);
+      const email = (config.supportEmail || DEFAULT_SUPPORT_EMAIL).trim();
+      if (email && !baseText.includes(email)) {
+        const label = state.lang === "zh" ? "邮箱" : "Email";
+        return `${baseText}<br><strong>${label}：</strong><a href="mailto:${email}">${email}</a>`;
+      }
+      return baseText;
+    }
+
     function setLanguage(lang) {
       state.lang = lang;
+      document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
       document.getElementById("btn-lang-en").classList.toggle("active", lang === "en");
       document.getElementById("btn-lang-zh").classList.toggle("active", lang === "zh");
 
       const dict = i18n[lang];
-      document.getElementById("t-login-title").textContent = dict.loginTitle;
+      document.getElementById("admin-open-btn").textContent = dict.adminBtn;
+      document.getElementById("logout-btn").textContent = dict.logoutBtn;
       document.getElementById("t-login-subtitle").textContent = dict.loginSubtitle;
       document.getElementById("t-email-label").textContent = dict.emailLabel;
+      document.getElementById("login-email").placeholder = dict.emailPlaceholder;
       document.getElementById("t-pass-label").textContent = dict.passLabel;
+      document.getElementById("login-password").placeholder = dict.passPlaceholder;
       document.getElementById("t-signin-btn").textContent = dict.signInBtn;
+
+      document.getElementById("t-alert-prefix").textContent = dict.alertPrefix;
+      document.getElementById("t-acct-prefix").textContent = dict.acctPrefix;
+      document.getElementById("t-balance-label").textContent = dict.balanceLabel;
+      document.getElementById("t-info-card-title").textContent = dict.infoCardTitle;
+      document.getElementById("t-lbl-bank-name").textContent = dict.lblBankName;
+      document.getElementById("t-lbl-acct-no").textContent = dict.lblAcctNo;
+      document.getElementById("t-lbl-acct-type").textContent = dict.lblAcctType;
+      document.getElementById("t-lbl-currency").textContent = dict.lblCurrency;
+      document.getElementById("t-lbl-status").textContent = dict.lblStatus;
+
+      document.getElementById("btn-panel-deposit").textContent = dict.btnDeposit;
+      document.getElementById("t-deposit-label").textContent = dict.depositLabel;
+      document.getElementById("deposit-amount").placeholder = dict.depositPlaceholder;
+      document.getElementById("t-confirm-deposit-btn").textContent = dict.confirmDepositBtn;
+
+      document.getElementById("t-recipient-label").textContent = dict.recipientLabel;
+      document.getElementById("transfer-recipient").placeholder = dict.recipientPlaceholder;
+      document.getElementById("t-transfer-amt-label").textContent = dict.transferAmtLabel;
+      document.getElementById("t-pin-label").textContent = dict.pinLabel;
+      document.getElementById("transfer-pin").placeholder = dict.pinPlaceholder;
+      document.getElementById("t-submit-transfer-btn").textContent = dict.submitTransferBtn;
+
+      document.getElementById("t-support-title").textContent = dict.supportTitle;
+      document.getElementById("t-support-online").textContent = dict.supportOnline;
+      document.getElementById("chat-input").placeholder = dict.chatPlaceholder;
+      document.getElementById("t-send-btn").textContent = dict.sendBtn;
+
+      document.getElementById("t-tx-title").textContent = dict.txTitle;
+      document.getElementById("t-th-date").textContent = dict.thDate;
+      document.getElementById("t-th-desc").textContent = dict.thDesc;
+      document.getElementById("t-th-type").textContent = dict.thType;
+      document.getElementById("t-th-amt").textContent = dict.thAmt;
+      document.getElementById("t-th-status").textContent = dict.thStatus;
+
+      document.getElementById("t-admin-title").textContent = dict.adminTitle;
+      document.getElementById("t-admin-prompt").textContent = dict.adminPrompt;
+      document.getElementById("t-admin-key-label").textContent = dict.adminKeyLabel;
+      document.getElementById("admin-key-input").placeholder = dict.adminKeyPlaceholder;
+      document.getElementById("t-unlock-admin-btn").textContent = dict.unlockAdminBtn;
+
+      renderAll();
     }
 
     function handleLogin(e) {
@@ -819,7 +1240,7 @@
       document.getElementById("login-view").style.display = "none";
       document.getElementById("dashboard-view").style.display = "block";
       document.getElementById("logout-btn").style.display = "inline-block";
-      renderDashboard();
+      renderAll();
     }
 
     function logout() {
@@ -831,32 +1252,81 @@
       document.getElementById("login-view").style.display = "block";
     }
 
-    function renderDashboard() {
-      document.getElementById("holder-name-display").textContent = state.holderName;
-      document.getElementById("acct-no-display").textContent = state.accountNumber;
-      document.getElementById("info-acct-no").textContent = state.accountNumber;
-      document.getElementById("balance-display").textContent = formatUSD(state.balance);
-      document.getElementById("account-status-badge").textContent = state.status;
-      document.getElementById("info-status").textContent = state.status;
+    function renderAll() {
+      const dict = i18n[state.lang];
+      const brandHtml = formatBrandHtml(config.bankName);
+
+      document.getElementById("header-brand-text").innerHTML = brandHtml;
+      document.getElementById("t-login-title").innerHTML = brandHtml;
+      document.getElementById("info-bank-name").textContent = config.bankName;
+
+      document.getElementById("suspension-banner").style.display = config.showBanner ? "flex" : "none";
+      document.getElementById("suspension-detail").innerHTML = state.lang === "zh" ? config.bannerZh : config.bannerEn;
+
+      document.getElementById("holder-name-display").textContent = config.holderName;
+      document.getElementById("t-acct-sub").textContent = `${config.accountType} ${dict.acctSubSuffix}`;
+      document.getElementById("acct-no-display").textContent = config.accountNumber;
+      document.getElementById("info-acct-no").textContent = config.accountNumber;
+      document.getElementById("info-acct-type").textContent = config.accountType;
+      document.getElementById("info-currency").textContent = config.currency;
+      document.getElementById("balance-display").textContent = formatUSD(config.balance);
+      document.getElementById("account-status-badge").textContent = config.status;
+      document.getElementById("info-status").textContent = config.status;
+
+      const wdBtn = document.getElementById("btn-panel-withdraw");
+      wdBtn.className = config.allowWithdraw ? "btn btn-charcoal" : "btn btn-disabled";
+      wdBtn.textContent = config.allowWithdraw ? dict.btnWithdrawEnabled : dict.btnWithdrawDisabled;
+      document.getElementById("t-withdraw-disabled-msg").textContent = config.allowWithdraw ? dict.withdrawEnabledMsg : dict.withdrawDisabledMsg;
+
+      const trBtn = document.getElementById("btn-panel-transfer");
+      trBtn.className = config.allowTransfer ? "btn btn-charcoal" : "btn btn-disabled";
+      trBtn.textContent = config.allowTransfer ? dict.btnTransferEnabled : dict.btnTransferDisabled;
+
       renderTransactions();
+      renderChat();
     }
 
     function renderTransactions() {
+      const dict = i18n[state.lang];
       const tbody = document.getElementById("tx-tbody");
       tbody.innerHTML = "";
-      state.transactions.forEach(tx => {
+
+      config.transactions.forEach(tx => {
         const tr = document.createElement("tr");
-        const amtClass = tx.type === "Credit" ? "amt-credit" : "amt-debit";
-        const prefix = tx.type === "Credit" ? "+" : "-";
+        const isCredit = tx.type === "Credit";
+        const amtClass = isCredit ? "amt-credit" : "amt-debit";
+        const prefix = isCredit ? "+" : "-";
+        const typeText = isCredit ? dict.typeCredit : dict.typeDebit;
+        const statusText = tx.status === "Completed" ? dict.statusCompleted : (tx.status === "Disabled" ? dict.statusDisabled : tx.status);
+
         tr.innerHTML = `
           <td>${tx.date}</td>
           <td>${tx.desc}</td>
-          <td>${tx.type}</td>
+          <td>${typeText}</td>
           <td class="${amtClass}">${prefix}${formatUSD(tx.amount)}</td>
-          <td>${tx.status}</td>
+          <td>${statusText}</td>
         `;
         tbody.appendChild(tr);
       });
+    }
+
+    function renderChat() {
+      const chatBox = document.getElementById("chat-box");
+      chatBox.innerHTML = "";
+
+      state.chatMessages.forEach(item => {
+        const div = document.createElement("div");
+        if (item.sender === "user") {
+          div.className = "msg msg-user";
+          div.textContent = item.text;
+        } else {
+          div.className = "msg msg-agent";
+          div.innerHTML = item.useConfiguredCs ? getConfiguredCustomerCareHtml() : (item.text || "");
+        }
+        chatBox.appendChild(div);
+      });
+
+      chatBox.scrollTop = chatBox.scrollHeight;
     }
 
     function showPanel(panelName) {
@@ -866,43 +1336,70 @@
     }
 
     function processDeposit() {
+      const dict = i18n[state.lang];
       const amt = parseFloat(document.getElementById("deposit-amount").value);
       const notice = document.getElementById("deposit-notice");
 
       if (isNaN(amt) || amt <= 0) {
         notice.className = "notice-inline error";
-        notice.textContent = "Please enter a valid deposit amount greater than 0.";
+        notice.textContent = dict.invalidDeposit;
         return;
       }
 
-      state.balance += amt;
+      config.balance = Number(config.balance) + amt;
       const today = new Date().toISOString().slice(0, 10);
-      state.transactions.unshift({
+      config.transactions.unshift({
         date: today,
-        desc: "Account Deposit",
+        desc: state.lang === "zh" ? "账户存款" : "Account Deposit",
         type: "Credit",
         amount: amt,
         status: "Completed"
       });
 
+      saveConfig();
       document.getElementById("deposit-amount").value = "";
-      renderDashboard();
+      renderAll();
       notice.className = "notice-inline success";
-      notice.textContent = `Deposited ${formatUSD(amt)} USD. Updated balance: ${formatUSD(state.balance)}.`;
+      notice.textContent = dict.depositSuccess(formatUSD(amt), formatUSD(config.balance));
     }
 
     function attemptTransfer() {
+      const dict = i18n[state.lang];
+      const recipient = document.getElementById("transfer-recipient").value.trim() || "Beneficiary";
+      const amt = parseFloat(document.getElementById("transfer-amount").value);
       const pin = document.getElementById("transfer-pin").value.trim();
       const notice = document.getElementById("transfer-notice");
 
       if (pin !== TRANSFER_PIN) {
         notice.className = "notice-inline error";
-        notice.textContent = "Incorrect Transfer PIN. Transfers are also currently disabled on this Suspended account.";
+        notice.textContent = dict.badPinMsg;
         return;
       }
 
-      notice.className = "notice-inline error";
-      notice.textContent = "Transfer PIN verified, but outgoing transfers are currently disabled because this account is Suspended.";
+      if (!config.allowTransfer) {
+        notice.className = "notice-inline error";
+        notice.textContent = dict.disabledTransferMsg;
+        return;
+      }
+
+      if (isNaN(amt) || amt <= 0 || amt > config.balance) {
+        notice.className = "notice-inline error";
+        notice.textContent = dict.invalidDeposit;
+        return;
+      }
+
+      config.balance = Number(config.balance) - amt;
+      config.transactions.unshift({
+        date: new Date().toISOString().slice(0, 10),
+        desc: `Transfer to ${recipient}`,
+        type: "Debit",
+        amount: amt,
+        status: "Completed"
+      });
+      saveConfig();
+      renderAll();
+      notice.className = "notice-inline success";
+      notice.textContent = dict.transferSuccess(formatUSD(amt), recipient);
     }
 
     function sendSupportMessage(e) {
@@ -911,24 +1408,17 @@
       const text = input.value.trim();
       if (!text) return;
 
-      const chatBox = document.getElementById("chat-box");
-      const userMsg = document.createElement("div");
-      userMsg.className = "msg msg-user";
-      userMsg.textContent = text;
-      chatBox.appendChild(userMsg);
-
+      state.chatMessages.push({ sender: "user", text });
       input.value = "";
-      chatBox.scrollTop = chatBox.scrollHeight;
+      renderChat();
 
       setTimeout(() => {
-        const reply = document.createElement("div");
-        reply.className = "msg msg-agent";
-        reply.textContent = "Thank you for contacting BANK OF AMER¡CA support. A specialist is reviewing your Suspended account (98765432100065) and will follow up shortly.";
-        chatBox.appendChild(reply);
-        chatBox.scrollTop = chatBox.scrollHeight;
-      }, 600);
+        state.chatMessages.push({ sender: "agent", useConfiguredCs: true });
+        renderChat();
+      }, 450);
     }
 
+    /* Admin Controls */
     function openAdminModal() {
       document.getElementById("admin-modal").style.display = "flex";
     }
@@ -936,43 +1426,155 @@
     function closeAdminModal() {
       document.getElementById("admin-modal").style.display = "none";
       document.getElementById("admin-error").style.display = "none";
+      document.getElementById("admin-notice").style.display = "none";
     }
 
     function unlockAdmin() {
       const key = document.getElementById("admin-key-input").value;
       const err = document.getElementById("admin-error");
       if (key !== ADMIN_KEY) {
-        err.textContent = "Invalid administrator access key.";
+        err.textContent = i18n[state.lang].invalidAdminKey;
         err.style.display = "block";
         return;
       }
       err.style.display = "none";
       document.getElementById("admin-auth-box").style.display = "none";
       document.getElementById("admin-controls-box").style.display = "block";
-      document.getElementById("admin-holder-name").value = state.holderName;
-      document.getElementById("admin-balance-val").value = state.balance;
-      document.getElementById("admin-status-select").value = state.status;
+      populateAdminFields();
     }
 
-    function saveAdminChanges() {
-      const newName = document.getElementById("admin-holder-name").value.trim() || "Account Holder";
-      const newBal = parseFloat(document.getElementById("admin-balance-val").value);
-      const newStatus = document.getElementById("admin-status-select").value;
+    function switchAdminTab(tabName) {
+      document.querySelectorAll(".admin-tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-tab") === tabName);
+      });
+      document.querySelectorAll(".admin-section").forEach(sec => {
+        sec.classList.toggle("active", sec.id === `admin-tab-${tabName}`);
+      });
+      if (tabName === "transactions") {
+        renderAdminTransactionList();
+      }
+    }
+
+    function populateAdminFields() {
+      document.getElementById("adm-holder-name").value = config.holderName;
+      document.getElementById("adm-acct-no").value = config.accountNumber;
+      document.getElementById("adm-balance").value = config.balance;
+      document.getElementById("adm-status").value = config.status;
+      document.getElementById("adm-bank-name").value = config.bankName;
+      document.getElementById("adm-acct-type").value = config.accountType;
+      document.getElementById("adm-currency").value = config.currency;
+
+      document.getElementById("adm-allow-withdraw").checked = Boolean(config.allowWithdraw);
+      document.getElementById("adm-allow-transfer").checked = Boolean(config.allowTransfer);
+      document.getElementById("adm-show-banner").checked = Boolean(config.showBanner);
+
+      document.getElementById("adm-banner-en").value = config.bannerEn;
+      document.getElementById("adm-banner-zh").value = config.bannerZh;
+
+      document.getElementById("adm-support-email").value = config.supportEmail;
+      document.getElementById("adm-cs-zh").value = config.csMessageZh;
+      document.getElementById("adm-cs-en").value = config.csMessageEn;
+
+      document.getElementById("adm-tx-date").value = new Date().toISOString().slice(0, 10);
+      renderAdminTransactionList();
+    }
+
+    function applyAdminAll() {
+      config.holderName = document.getElementById("adm-holder-name").value.trim() || "Account Holder";
+      config.accountNumber = document.getElementById("adm-acct-no").value.trim() || "98765432100065";
+      const bal = parseFloat(document.getElementById("adm-balance").value);
+      if (!isNaN(bal) && bal >= 0) {
+        config.balance = bal;
+      }
+      config.status = document.getElementById("adm-status").value.trim() || "Suspended";
+      config.bankName = document.getElementById("adm-bank-name").value.trim() || "BANK OF AMER¡CA";
+      config.accountType = document.getElementById("adm-acct-type").value.trim() || "Personal";
+      config.currency = document.getElementById("adm-currency").value.trim() || "US Dollars (USD)";
+
+      config.allowWithdraw = document.getElementById("adm-allow-withdraw").checked;
+      config.allowTransfer = document.getElementById("adm-allow-transfer").checked;
+      config.showBanner = document.getElementById("adm-show-banner").checked;
+
+      config.bannerEn = document.getElementById("adm-banner-en").value;
+      config.bannerZh = document.getElementById("adm-banner-zh").value;
+
+      config.supportEmail = document.getElementById("adm-support-email").value.trim() || DEFAULT_SUPPORT_EMAIL;
+      config.csMessageZh = document.getElementById("adm-cs-zh").value;
+      config.csMessageEn = document.getElementById("adm-cs-en").value;
+
+      saveConfig();
+      renderAll();
+
       const notice = document.getElementById("admin-notice");
-
-      state.holderName = newName;
-      if (!isNaN(newBal) && newBal >= 0) {
-        state.balance = newBal;
-      }
-      state.status = newStatus;
-
-      if (state.loggedIn) {
-        renderDashboard();
-      }
-
       notice.className = "notice-inline success";
-      notice.textContent = "Administrator updates applied.";
+      notice.textContent = i18n[state.lang].adminSaved;
     }
+
+    function addAdminTransaction() {
+      const date = document.getElementById("adm-tx-date").value || new Date().toISOString().slice(0, 10);
+      const type = document.getElementById("adm-tx-type").value;
+      const amount = parseFloat(document.getElementById("adm-tx-amount").value);
+      const status = document.getElementById("adm-tx-status").value.trim() || "Completed";
+      const desc = document.getElementById("adm-tx-desc").value.trim() || "Account Entry";
+
+      if (isNaN(amount) || amount <= 0) return;
+
+      config.transactions.unshift({ date, desc, type, amount, status });
+      saveConfig();
+      document.getElementById("adm-tx-amount").value = "";
+      document.getElementById("adm-tx-desc").value = "";
+      renderAdminTransactionList();
+      renderAll();
+    }
+
+    function deleteAdminTransaction(index) {
+      config.transactions.splice(index, 1);
+      saveConfig();
+      renderAdminTransactionList();
+      renderAll();
+    }
+
+    function renderAdminTransactionList() {
+      const container = document.getElementById("adm-tx-list");
+      container.innerHTML = "";
+      if (!config.transactions.length) {
+        container.innerHTML = `<p style="font-size:0.84rem; color:var(--text-muted);">No transactions.</p>`;
+        return;
+      }
+      config.transactions.forEach((tx, idx) => {
+        const row = document.createElement("div");
+        row.className = "tx-manage-item";
+        row.innerHTML = `
+          <div>
+            <strong>${tx.date}</strong> &bull; ${tx.desc} (${tx.type}: ${formatUSD(tx.amount)} &bull; ${tx.status})
+          </div>
+          <button type="button" class="btn btn-charcoal btn-sm" onclick="deleteAdminTransaction(${idx})">Delete</button>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    function exportConfigJson() {
+      const box = document.getElementById("adm-json-box");
+      const jsonStr = JSON.stringify(config, null, 2);
+      box.value = jsonStr;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(jsonStr).catch(() => {});
+      }
+    }
+
+    function resetToDefaults() {
+      config = createDefaultConfig();
+      saveConfig();
+      populateAdminFields();
+      renderAll();
+      const notice = document.getElementById("admin-notice");
+      notice.className = "notice-inline success";
+      notice.textContent = "Reset to default settings.";
+    }
+
+    // Initialize view
+    setLanguage("en");
   </script>
 </body>
 </html>
